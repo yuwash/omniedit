@@ -4,7 +4,7 @@
   import { MovingWindowEditor } from '$lib/movingWindowEditor';
   import { getRenderedSearchParagraphs, getRenderedInputParagraphs, getRenderedDocumentsParagraphs } from '$lib/segmentation';
   import type { FormattedSegment } from '$lib/segmentation';
-  import { StepBack, StepForward, Search, X, File, Trash, FilePlus, ClipboardCopy, Download, ArrowUpToLine, ArrowDownToLine } from '@lucide/svelte';
+  import { StepBack, StepForward, Search, X, File, Trash, FilePlus, ClipboardCopy, Download, ArrowUpToLine, ArrowDownToLine, CircleChevronRight, Undo } from '@lucide/svelte';
 
   let inputText = $state(''); // This will hold the value of the input field
   let windowRange = $state<[number, number]>([0, 0]); // Track current window bounds reactively
@@ -610,7 +610,11 @@
           {const isCurrent = $derived(currentDocument?.id === doc.id)}
           {const docName = $derived(isCurrent ? currentDocumentName : doc.name)}
           <p class="document-with-preview">
-            {#if isCurrent}{#if currentDocumentMarkedForDeletion}↶{:else}⬤{/if}{/if}
+            {#if isCurrent}
+            <span class="paragraph-start-icon">
+            {#if currentDocumentMarkedForDeletion}<Undo />{:else}<CircleChevronRight />{/if}
+            </span>
+            {/if}
             <button
               class="button is-text p-0"
               onclick={() => switchToDocument(doc)}
