@@ -115,7 +115,7 @@
         const newStart = editor.getWindowStartEnd()[0];
         const deltaStart = newStart - oldStart;
 
-        if (deltaStart !== 0 && omniboxElement) {
+        if (omniboxElement) {
           await tick();
           const maxLen = omniboxElement.value.length;
           const newSelStart = Math.max(0, Math.min(maxLen, selStart - deltaStart));
