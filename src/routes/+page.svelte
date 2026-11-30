@@ -4,7 +4,7 @@
   import { MovingWindowEditor } from '$lib/movingWindowEditor';
   import { getRenderedSearchParagraphs, getRenderedInputParagraphs, getRenderedDocumentsParagraphs } from '$lib/segmentation';
   import type { FormattedSegment } from '$lib/segmentation';
-  import { StepBack, StepForward, Search, X, File, Trash, FilePlus, Copy, Download, ArrowUpToLine, ArrowDownToLine, CircleChevronRight, Undo } from '@lucide/svelte';
+  import { StepBack, StepForward, Search, X, File, Trash, FilePlus, Copy, ClipboardPaste, Download, ArrowUpToLine, ArrowDownToLine, CircleChevronRight, Undo } from '@lucide/svelte';
 
   let inputText = $state(''); // This will hold the value of the input field
   let windowRange = $state<[number, number]>([0, 0]); // Track current window bounds reactively
@@ -260,6 +260,30 @@
     keepFocus(omniboxElement);
   }
 
+  async function addNewDocumentFromClipboard() {
+    let content = '';
+    try {
+      content = await navigator.clipboard.readText();
+    } catch (e) {
+      console.error('Failed to read clipboard:', e);
+    }
+    // Create a new document with clipboard content
+    const id = await db.documents.add({ name: '', content });
+    const newDoc: DbDocument = { id, name: '', content };
+    // Set as current document
+    currentDocumentId = newDoc.id;
+    currentDocumentMarkedForDeletion = false;
+    editor = new MovingWindowEditor(content, content.length, 50, 100);
+    // Keep in DOCUMENTS mode so user can rename
+    mode = 'DOCUMENTS';
+    // Refresh document list to include the new one
+    await loadDocuments();
+    // Update UI
+    inputText = editor.getWindow();
+    windowRange = editor.getWindowStartEnd();
+    keepFocus(omniboxElement);
+  }
+
   async function copyCurrentDocument() {
     if (!currentDocument) return;
     try {
@@ -458,6 +482,9 @@
         </button>
         <button class="button is-small" onclick={copyCurrentDocument} title="Copy document">
           <Copy />
+        </button>
+        <button class="button is-small" onclick={addNewDocumentFromClipboard} title="New document from clipboard">
+          <ClipboardPaste />
         </button>
         <button class="button is-small" onclick={downloadCurrentDocument} title="Download document">
           <Download />
