@@ -434,42 +434,42 @@
   <nav class="navbar px-3">
     <div class="navbar-start buttons">
       {#if mode === 'INPUT'}
-        <button class="button is-small" onclick={stepBack}>
+        <button class="button is-small" onclick={stepBack} title="Step back">
           <StepBack />
         </button>
-        <button class="button is-small" onclick={stepForward}>
+        <button class="button is-small" onclick={stepForward} title="Step forward">
           <StepForward />
         </button>
       {/if}
       {#if mode === 'SEARCH'}
-        <button class="button is-small" onclick={cancelSearch}>
+        <button class="button is-small" onclick={cancelSearch} title="Cancel search">
           <X />
         </button>
       {:else if mode === 'PARAGRAPH'}
-        <button class="button is-small" onclick={exitParagraphMode}>
+        <button class="button is-small" onclick={exitParagraphMode} title="Exit paragraph mode">
           <X />
         </button>
       {:else if mode === 'DOCUMENTS'}
-        <button class="button is-small" onclick={closeDocumentsList}>
+        <button class="button is-small" onclick={closeDocumentsList} title="Close documents">
           <X />
         </button>
-        <button class="button is-small" onclick={addNewDocument}>
+        <button class="button is-small" onclick={addNewDocument} title="New document">
           <FilePlus />
         </button>
-        <button class="button is-small" onclick={copyCurrentDocument}>
+        <button class="button is-small" onclick={copyCurrentDocument} title="Copy document">
           <Copy />
         </button>
-        <button class="button is-small" onclick={downloadCurrentDocument}>
+        <button class="button is-small" onclick={downloadCurrentDocument} title="Download document">
           <Download />
         </button>
-        <button class="button is-small is-danger" onclick={deleteCurrentDocument}>
+        <button class="button is-small is-danger" onclick={deleteCurrentDocument} title="Delete document">
           <Trash />
         </button>
       {:else}
-        <button class="button is-small" onclick={enterSearchMode}>
+        <button class="button is-small" onclick={enterSearchMode} title="Search">
           <Search />
         </button>
-        <button class="button is-small" onclick={openDocumentsList}>
+        <button class="button is-small" onclick={openDocumentsList} title="Documents">
           <File />
         </button>
       {/if}
@@ -569,6 +569,7 @@
                     <button
                       type="button"
                       class="button is-text p-0 is-inline border-0 text-left font-weight-bold style-match-button"
+                      title="Jump to match"
                       onclick={() => selectMatch(seg.start)}
                     >
                       <strong>{seg.text}</strong>
@@ -591,6 +592,7 @@
                     <button
                       type="button"
                       class="button is-text p-0 is-inline border-0 text-left font-weight-bold style-match-button"
+                      title="Jump to match"
                       onclick={() => selectMatch(seg.start)}
                     >
                       <strong>{seg.text}</strong>
@@ -617,6 +619,7 @@
             {/if}
             <button
               class="button is-text p-0"
+              title={docName ? `Switch to ${docName}` : 'Switch to Untitled'}
               onclick={() => switchToDocument(doc)}
             >
               {#if docName}{docName}{:else}<i>Untitled</i>{/if}
