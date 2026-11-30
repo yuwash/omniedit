@@ -19,6 +19,13 @@
   let currentDocument = $derived<DbDocument | null>(documents.find((doc) => doc.id === currentDocumentId) ?? null);
   let currentDocumentName = $derived(currentDocument ? currentDocument.name : '');
   let title = $derived(currentDocumentName ? currentDocumentName + ' - Omniedit' : 'Omniedit');
+  let statusText = $derived(
+    mode === 'SEARCH' ? 'Search'
+    : mode === 'DOCUMENTS' ? 'Documents'
+    : mode === 'PARAGRAPH' ? 'Paragraph'
+    : mode === 'INPUT' ? 'Input'
+    : 'Ready'
+  );
   let currentDocumentMarkedForDeletion = $state(false); // New state to track deletion marking
   let paragraphStart = $state<number | null>(null); // Track paragraph start position for paragraph mode
   let paragraphEnd = $state<number | null>(null); // Track paragraph end position for paragraph mode
@@ -452,9 +459,12 @@
 
 <div class="is-flex is-flex-direction-column" style="min-height: 100vh;">
   
-  <h1 class="title is-size-7 my-1 has-text-weight-normal">
-    {title}
-  </h1>
+  <div class="is-flex">
+    <h1 class="title is-size-7 my-1 has-text-weight-normal">
+      {title}
+    </h1>
+    <span class="tag ml-auto">{statusText}</span>
+  </div>
   <nav class="navbar px-3">
     <div class="navbar-start buttons">
       {#if mode === 'INPUT'}
