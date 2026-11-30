@@ -574,7 +574,7 @@
           {#if mode === 'INPUT' || mode === 'PARAGRAPH'}
             <!-- svelte-ignore a11y_click_events_have_key_events -->
             <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-            <p class="pre-wrap" style="position: relative; padding-left: 1.5rem; cursor: pointer;" onclick={() => enterParagraphMode(pIndex)}>
+            <p class="pre-wrap pl-5" style="position: relative; cursor: pointer;" onclick={() => enterParagraphMode(pIndex)}>
               {#if pIndex < currentParagraphIndex}
                 <!-- svelte-ignore a11y_click_events_have_key_events -->
                 <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -662,8 +662,9 @@
 
 <style>
   .paragraph-start-icon :global(.lucide-icon) {
-    width: 1em;
+    width: 1.5rem;
     height: 1em;
+    margin-left: -1.5rem;  /* matches with left padding pl-5 of paragraph */
   }
   .document-with-preview {
     white-space: nowrap;
