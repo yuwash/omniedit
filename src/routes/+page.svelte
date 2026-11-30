@@ -4,7 +4,7 @@
   import { MovingWindowEditor } from '$lib/movingWindowEditor';
   import { getRenderedSearchParagraphs, getRenderedInputParagraphs, getRenderedDocumentsParagraphs } from '$lib/segmentation';
   import type { FormattedSegment } from '$lib/segmentation';
-  import { StepBack, StepForward, Search, X, File, Trash, FilePlus, ClipboardCopy, Download, ArrowUpToLine, ArrowDownToLine, CircleChevronRight, Undo } from '@lucide/svelte';
+  import { StepBack, StepForward, Search, X, File, Trash, FilePlus, Copy, Download, ArrowUpToLine, ArrowDownToLine, CircleChevronRight, Undo } from '@lucide/svelte';
 
   let inputText = $state(''); // This will hold the value of the input field
   let windowRange = $state<[number, number]>([0, 0]); // Track current window bounds reactively
@@ -457,7 +457,7 @@
           <FilePlus />
         </button>
         <button class="button is-small" onclick={copyCurrentDocument}>
-          <ClipboardCopy />
+          <Copy />
         </button>
         <button class="button is-small" onclick={downloadCurrentDocument}>
           <Download />
