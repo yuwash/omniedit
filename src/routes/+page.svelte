@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { db, type Document as DbDocument } from '#lib/db';
-  import { MovingWindowEditor } from '#lib/movingWindowEditor';
-  import { getRenderedSearchParagraphs, getRenderedInputParagraphs, getRenderedDocumentsParagraphs } from '#lib/segmentation';
-  import type { FormattedSegment } from '#lib/segmentation';
+  import { db, type Document as DbDocument } from '$lib/db';
+  import { MovingWindowEditor } from '$lib/movingWindowEditor';
+  import { getRenderedSearchParagraphs, getRenderedInputParagraphs, getRenderedDocumentsParagraphs } from '$lib/segmentation';
+  import type { FormattedSegment } from '$lib/segmentation';
   import { StepBack, StepForward, Search, X, File, Trash, FilePlus, Copy, ClipboardPaste, Download, ArrowUpToLine, ArrowDownToLine, CircleChevronRight, Undo } from '@lucide/svelte';
 
   let inputText = $state(''); // This will hold the value of the input field

@@ -3,8 +3,15 @@ import { defineConfig } from 'vite';
 import { withPwa } from '@vite-pwa/sveltekit';
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
+	resolve: {
+		alias: {
+			'$lib': fileURLToPath(new URL('./src/lib', import.meta.url)),
+			'#lib': fileURLToPath(new URL('./src/lib', import.meta.url))
+		}
+	},
 	plugins: [
 		withPwa(
 			sveltekit({
