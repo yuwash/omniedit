@@ -14,7 +14,8 @@ export default defineConfig({
 	},
 	plugins: [
 		withPwa(
-			sveltekit({
+			// SvelteKit options (formerly passed to sveltekit())
+			{
 				preprocess: vitePreprocess(),
 				compilerOptions: {
 					// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
@@ -38,7 +39,8 @@ export default defineConfig({
 						console.warn(`Missing ID "${id}" on page "${path}"`);
 					}
 				}
-			}),
+			},
+			// PWA options
 			{
 				registerType: 'autoUpdate',
 				manifest: {
